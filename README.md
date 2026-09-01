@@ -1,60 +1,60 @@
 # Image Class Analyzer
 
-A full-stack web application that classifies images via an
-external API and stores the results in a database.
+外部APIで画像を分類し、その結果をデータベースに保存するフルスタックWebアプリケーションです。
 
-## Tech Stack
+## 技術スタック
 
-- **Backend**: FastAPI (Python 3.13)
-- **Frontend**: React.js
-- **Mock API**: FastAPI
-- **Database**: MySQL 8.0
-- **Infrastructure**: Docker, Docker Compose
+- **バックエンド**: FastAPI (Python 3.13)
+- **フロントエンド**: React.js
+- **モックAPI**: FastAPI
+- **データベース**: MySQL 8.0
+- **インフラ**: Docker, Docker Compose
 
-## Setup
+## セットアップ
 
-### Requirements
+### 必要なもの
 
 - Docker
 - Docker Compose
 
-### Installation
+### インストール手順
 
-1. Clone the repository
+1. リポジトリをクローンする
 
 ```bash
 git clone 
 cd image-class-analyzer
 ```
 
-2. Start with Docker Compose
+2. Docker Composeで起動する
 
 ```bash
 docker-compose up
 ```
 
-> Note: The first build may take a few minutes.
+> 補足: 初回のビルドには数分かかることがあります。
 
-### Access
+### アクセス先
 
-Once running, open the following URLs in your browser:
+起動後、ブラウザで以下のURLを開いてください。
 
-- Frontend: `http://localhost:3000`
-- Backend: `http://localhost:8000`
-- Backend API docs: `http://localhost:8000/docs`
-- Mock API: `http://localhost:8001`
+- フロントエンド: `http://localhost:3000`
+- バックエンド: `http://localhost:8000`
+- バックエンドのAPIドキュメント: `http://localhost:8000/docs`
+- モックAPI: `http://localhost:8001`
 
-## Usage
+## 使い方
 
-1. Open `http://localhost:3000` in your browser
-2. Enter an image path in the input field
-3. Click the Submit button
-4. The API response will be displayed on screen
+1. ブラウザで `http://localhost:3000` を開く
+2. 入力欄に画像のパスを入力する
+3. 送信ボタンをクリックする
+4. APIのレスポンスが画面に表示される
 
-> Note: Only `/image/d03f1d36ca69348c51aa/c413eac329e1c0d03/test.jpg`
-> returns a successful result. All other paths return a failure response.
+> 補足: 成功のレスポンスが返るのは
+> `/image/d03f1d36ca69348c51aa/c413eac329e1c0d03/test.jpg` のみです。
+> それ以外のパスはすべて失敗のレスポンスを返します。
 
-Example response (success):
+レスポンスの例（成功時）:
 
 ```
 Success: Yes
@@ -63,48 +63,49 @@ Class: 3
 Confidence: 0.8683
 ```
 
-## Database
+## データベース
 
-MySQL is automatically initialized on startup using `init-db.sql`.
+MySQLは起動時に `init-db.sql` によって自動的に初期化されます。
 
-**Table**: `ai_analysis_log`
+**テーブル名**: `ai_analysis_log`
 
-| Column | Description |
+| カラム | 説明 |
 |---|---|
-| `id` | Primary key |
-| `image_path` | Path of the image file |
-| `success` | Whether the API call succeeded |
-| `message` | Response message |
-| `class` | Classification result (on success) |
-| `confidence` | Confidence score (on success) |
-| `request_timestamp` | Time the request was sent |
-| `response_timestamp` | Time the response was received |
+| `id` | 主キー |
+| `image_path` | 画像ファイルのパス |
+| `success` | API呼び出しが成功したかどうか |
+| `message` | レスポンスのメッセージ |
+| `class` | 分類結果（成功時のみ） |
+| `confidence` | 信頼度スコア（成功時のみ） |
+| `request_timestamp` | リクエストを送信した時刻 |
+| `response_timestamp` | レスポンスを受信した時刻 |
 
-## Troubleshooting
+## トラブルシューティング
 
-### Port conflict
+### ポートが競合する場合
 
-If ports 3000, 8000, or 8001 are already in use, update the
-port settings in `docker-compose.yml`.
+3000番、8000番、8001番のいずれかのポートが既に使われている場合は、
+`docker-compose.yml` のポート設定を変更してください。
 
-### MySQL connection error
+### MySQLの接続エラーが出る場合
 
-MySQL may take a moment to finish starting up. Check the logs:
+MySQLは起動が完了するまでに少し時間がかかることがあります。
+以下のコマンドでログを確認してください。
 
 ```bash
 docker-compose logs mysql
 ```
 
-### Cannot access from browser
+### ブラウザからアクセスできない場合
 
-Check the CORS settings. Make sure the frontend URL is included
-in `allow_origins` in `backend/app/main.py`.
+CORSの設定を確認してください。`backend/app/main.py` の `allow_origins` に
+フロントエンドのURLが含まれている必要があります。
 
-## Local Development
+## ローカル開発
 
-To run without Docker Compose:
+Docker Composeを使わずに実行する場合の手順です。
 
-### Backend
+### バックエンド
 
 ```bash
 cd backend
@@ -114,7 +115,7 @@ pip install -r requirements.txt
 ENVIRONMENT=development uvicorn app.main:app --reload
 ```
 
-### Frontend
+### フロントエンド
 
 ```bash
 cd frontend
@@ -122,7 +123,7 @@ npm install
 npm start
 ```
 
-### Mock API
+### モックAPI
 
 ```bash
 cd mock-api
